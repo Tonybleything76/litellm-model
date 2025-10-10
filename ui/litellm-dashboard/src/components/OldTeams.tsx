@@ -105,6 +105,7 @@ import {
   v2TeamListCall,
 } from "./networking";
 import { updateExistingKeys } from "@/utils/dataUtils";
+import { deprecate } from "node:util";
 
 interface TeamInfo {
   members_with_roles: Member[];
@@ -134,6 +135,7 @@ const getOrganizationModels = (organization: Organization | null, userModels: st
   return unfurlWildcardModelsInList(tempModelsToPick, userModels);
 };
 
+// @deprecated
 const Teams: React.FC<TeamProps> = ({
   teams,
   searchParams,
@@ -1285,9 +1287,9 @@ const Teams: React.FC<TeamProps> = ({
                         <Input type="hidden" />
                       </Form.Item>
 
-                      <Form.Item 
+                      <Form.Item
                         noStyle
-                        shouldUpdate={(prevValues, currentValues) => 
+                        shouldUpdate={(prevValues, currentValues) =>
                           prevValues.allowed_mcp_servers_and_groups !== currentValues.allowed_mcp_servers_and_groups ||
                           prevValues.mcp_tool_permissions !== currentValues.mcp_tool_permissions
                         }
